@@ -4,6 +4,15 @@
   "description": "Warm editorial Light, Mirage, and Dark color themes inspired by Claude, built on the Ayu VS Code theme architecture",
   "version": "0.2.1",
   "publisher": "local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jienow/vscode-claude-theme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jienow/vscode-claude-theme/issues"
+  },
+  "homepage": "https://github.com/jienow/vscode-claude-theme#readme",
   "engines": {
     "vscode": "^1.85.0"
   },
