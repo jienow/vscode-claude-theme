@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
-    <Identity Id="ClaudeTheme.VS.7d2f9f8e-3c2a-4c8b-9f1a-8e6b4c2d1a01" Version="0.1.2" Language="en-US" Publisher="local" />
+    <Identity Id="ClaudeTheme.VS.7d2f9f8e-3c2a-4c8b-9f1a-8e6b4c2d1a01" Version="0.1.2" Language="en-US" Publisher="jienow" />
     <DisplayName>Claude Theme</DisplayName>
     <Description xml:space="preserve">Warm editorial Dark &amp; Light color themes inspired by Claude, compatible with VS Code and Visual Studio</Description>
     <Tags>theme, dark, light</Tags>
