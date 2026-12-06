@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.2
+- Added extension icon (`assets/icon.png`) and Marketplace banner styling (`#262624`).
+
 ## 0.2.1
 - Adopted original **Ayu** syntax & VCS colors inside the Claude UI shell across all 6 VS Code variants.
 - Added MIT `LICENSE`, updated `README.md`, and cleaned repository structure for GitHub.

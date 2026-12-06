@@ -2,8 +2,13 @@
   "name": "jienow-claude-theme",
   "displayName": "Claude Theme by jienow",
   "description": "Warm editorial Light, Mirage, and Dark color themes inspired by Claude, built on the Ayu VS Code theme architecture",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "publisher": "jienow",
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#262624",
+    "theme": "dark"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
