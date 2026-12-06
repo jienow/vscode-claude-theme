@@ -2,6 +2,14 @@
 
 Warm editorial UI inspired by **Claude** (parchment light, charcoal mirage, deep dark, and terracotta accents) paired with **Ayu** syntax highlighting for crisp, low-glare coding.
 
+## Preview
+
+### Claude Light
+![Claude Light](assets/preview-light.jpg)
+
+### Claude Dark
+![Claude Dark](assets/preview-dark.jpg)
+
 ## Variants
 
 ### VS Code (`themes/`)
