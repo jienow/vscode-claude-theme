@@ -7,6 +7,9 @@ Warm editorial UI inspired by **Claude** (parchment light, charcoal mirage, deep
 ### Claude Light
 ![Claude Light](assets/preview-light.jpg)
 
+### Claude Mirage
+![Claude Mirage](assets/preview-mirage.jpg)
+
 ### Claude Dark
 ![Claude Dark](assets/preview-dark.jpg)
 
