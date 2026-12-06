@@ -44,6 +44,7 @@ Edit `src/palette.mjs` to tweak any color token and re-run `npm run build` to re
 & "C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe" vs-vsix\ClaudeTheme.VS.csproj /restore /t:Rebuild /p:Configuration=Release
 ```
 
-## Credits
-- Workbench & syntax template adapted from [ayu-theme/vscode-ayu](https://github.com/ayu-theme/vscode-ayu) (MIT).
+## Credits & Disclaimer
+- Workbench & syntax template adapted from [ayu-theme/vscode-ayu](https://github.com/ayu-theme/vscode-ayu) (MIT License, Copyright (c) 2016 Ike Kurghinyan).
 - Visual Studio `.pkgdef` conversion powered by [microsoft/theme-converter-for-vs](https://github.com/microsoft/theme-converter-for-vs).
+- This is an unofficial community theme inspired by Claude's visual design and is not affiliated with or endorsed by Anthropic.
