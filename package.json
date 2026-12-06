@@ -1,5 +1,5 @@
 {
-  "name": "claude-theme",
+  "name": "vscode-claude-theme",
   "displayName": "Claude Theme",
   "description": "Warm editorial Light, Mirage, and Dark color themes inspired by Claude, built on the Ayu VS Code theme architecture",
   "version": "0.2.1",
