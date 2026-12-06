@@ -1,0 +1,9 @@
+.vscode/**
+.vscode-test/**
+.gitignore
+vsc-extension-quickstart.md
+src/**
+vs-output/**
+vs-vsix/**
+vs-themes/**
+*.vsix

@@ -1,0 +1,66 @@
+{
+  "name": "claude-theme",
+  "displayName": "Claude Theme",
+  "description": "Warm editorial Light, Mirage, and Dark color themes inspired by Claude, built on the Ayu VS Code theme architecture",
+  "version": "0.2.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "claude",
+    "anthropic",
+    "ayu",
+    "warm",
+    "dark",
+    "mirage",
+    "light",
+    "theme"
+  ],
+  "scripts": {
+    "build": "node ./src/build.mjs"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "Claude Light Bordered",
+        "label": "Claude Light",
+        "uiTheme": "vs",
+        "path": "./themes/claude-light.json"
+      },
+      {
+        "id": "Claude Mirage Bordered",
+        "label": "Claude Mirage",
+        "uiTheme": "vs-dark",
+        "path": "./themes/claude-mirage.json"
+      },
+      {
+        "id": "Claude Dark Bordered",
+        "label": "Claude Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/claude-dark.json"
+      },
+      {
+        "id": "Claude Light",
+        "label": "Claude Light Unbordered",
+        "uiTheme": "vs",
+        "path": "./themes/claude-light-unbordered.json"
+      },
+      {
+        "id": "Claude Mirage",
+        "label": "Claude Mirage Unbordered",
+        "uiTheme": "vs-dark",
+        "path": "./themes/claude-mirage-unbordered.json"
+      },
+      {
+        "id": "Claude Dark",
+        "label": "Claude Dark Unbordered",
+        "uiTheme": "vs-dark",
+        "path": "./themes/claude-dark-unbordered.json"
+      }
+    ]
+  }
+}

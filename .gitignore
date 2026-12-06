@@ -1,0 +1,7 @@
+node_modules/
+*.vsix
+vs-output/
+vs-vsix/bin/
+vs-vsix/obj/
+.DS_Store
+Thumbs.db
