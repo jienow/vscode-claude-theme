@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <clipPath id="badge-clip-dark">
+      <rect x="2" y="2" width="36" height="36" rx="9" ry="9"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#badge-clip-dark)">
+    <!-- Warm parchment upper-left half -->
+    <rect x="2" y="2" width="36" height="36" fill="#FAF9F5"/>
+    <!-- Warm charcoal lower-right diagonal half -->
+    <polygon points="38,2 38,38 2,38" fill="#1F1E1C"/>
+  </g>
+  <!-- Subtle border for contrast on dark backgrounds -->
+  <rect x="2.5" y="2.5" width="35" height="35" rx="8.5" ry="8.5" stroke="#3D3B36" stroke-width="1"/>
+  <!-- Terracotta </> mark -->
+  <g stroke="#D97757" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="14.5,14.5 9.2,20 14.5,25.5"/>
+    <line x1="22.2" y1="12.5" x2="17.8" y2="27.5"/>
+    <polyline points="25.5,14.5 30.8,20 25.5,25.5"/>
+  </g>
+</svg>

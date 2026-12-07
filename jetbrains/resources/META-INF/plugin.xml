@@ -1,0 +1,37 @@
+<idea-plugin>
+  <id>com.jienow.claude.theme</id>
+  <name>Claude Theme by jienow</name>
+  <version>0.1.0</version>
+  <vendor url="https://github.com/jienow/vscode-claude-theme">jienow</vendor>
+
+  <description><![CDATA[
+    <p>Warm editorial Light, Mirage, and Dark UI &amp; Editor themes inspired by Claude, paired with classic Ayu syntax highlighting.</p>
+    <ul>
+      <li><b>Claude Light</b> — Warm parchment surface (<code>#FAF9F5</code>) with terracotta accent (<code>#C6613F</code>).</li>
+      <li><b>Claude Mirage</b> — Signature Claude Web warm charcoal (<code>#262624</code>) with terracotta accent (<code>#D97757</code>).</li>
+      <li><b>Claude Dark</b> — Deep warm dark surface (<code>#1B1A18</code>) for low-light focus.</li>
+    </ul>
+    <p>Supports both the New UI (including Islands) and Classic UI across IntelliJ IDEA, PyCharm, WebStorm, CLion, GoLand, Rider, PhpStorm, DataGrip, and Android Studio.</p>
+    <p><i>Unofficial community theme, not affiliated with Anthropic.</i></p>
+  ]]></description>
+
+  <change-notes><![CDATA[
+    <h3>0.1.0</h3>
+    <ul>
+      <li>Initial JetBrains release with Claude Light, Claude Mirage, and Claude Dark themes.</li>
+      <li>Full UI &amp; Editor Color Scheme coverage for New UI, Islands, and Classic UI.</li>
+    </ul>
+  ]]></change-notes>
+
+  <!-- Compatible with 2023.2+ and all future releases -->
+  <idea-version since-build="232"/>
+
+  <!-- Compatible with all IntelliJ Platform IDEs -->
+  <depends>com.intellij.modules.platform</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <themeProvider id="com.jienow.claude.theme.light" path="/themes/claude-light.theme.json"/>
+    <themeProvider id="com.jienow.claude.theme.mirage" path="/themes/claude-mirage.theme.json"/>
+    <themeProvider id="com.jienow.claude.theme.dark" path="/themes/claude-dark.theme.json"/>
+  </extensions>
+</idea-plugin>

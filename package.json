@@ -35,7 +35,9 @@
     "theme"
   ],
   "scripts": {
-    "build": "node ./src/build.mjs"
+    "build": "node ./src/build.mjs",
+    "build:jetbrains": "node ./jetbrains/src/build.mjs",
+    "validate:jetbrains": "node ./jetbrains/src/validate.mjs"
   },
   "contributes": {
     "themes": [

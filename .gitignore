@@ -1,6 +1,7 @@
 node_modules/
 *.vsix
 vs-output/
+jetbrains/output/
 vs-vsix/bin/
 vs-vsix/obj/
 .DS_Store

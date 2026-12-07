@@ -1,4 +1,4 @@
-# Claude Theme for VS Code & Visual Studio
+# Claude Theme for VS Code, JetBrains & Visual Studio
 
 Warm editorial UI inspired by **Claude** (parchment light, charcoal mirage, deep dark, and terracotta accents) paired with **Ayu** syntax highlighting for crisp, low-glare coding.
 
@@ -24,17 +24,25 @@ Built on the `ayu-theme/vscode-ayu` 360+ workbench key template, with both **Bor
 | **Claude Mirage** / **Unbordered** | `#262624` | `#22211F` | `#D97757` | Ayu Mirage |
 | **Claude Dark** / **Unbordered** | `#1B1A18` | `#161513` | `#D97757` | Ayu Dark |
 
+### JetBrains IDEs (`jetbrains/`)
+Supports IntelliJ IDEA, PyCharm, WebStorm, CLion, GoLand, Rider, PhpStorm, DataGrip, and Android Studio (`2023.2+`, including New UI & Islands UI). Generated from the same `src/palette.mjs` color source as VS Code, providing **Claude Light**, **Claude Mirage**, and **Claude Dark** (UI theme + Editor Color Scheme).
+
 ### Visual Studio 2022 / 2026 (`vs-themes/` & `vs-vsix/`)
 Includes **Claude Light** and **Claude Dark** with unified editor/tool-window backgrounds (`#FAF9F5` / `#1F1E1C`) and boosted comment/text contrast for ClearType rendering.
 
 ## Installation
 
 ### VS Code
-Download `claude-theme-0.2.1.vsix` (from Releases or build locally) and run:
+Install from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=jienow.jienow-claude-theme) (`jienow.jienow-claude-theme`), or install a locally built `.vsix`:
 ```powershell
-code --install-extension claude-theme-0.2.1.vsix --force
+code --install-extension jienow-claude-theme-0.2.2.vsix --force
 ```
 Press `Ctrl+K Ctrl+T` and pick any **Claude** variant.
+
+### JetBrains IDEs
+1. Build the plugin ZIP (`jetbrains/output/claude-theme-jetbrains-0.1.0.zip`) or download it from Releases.
+2. Open **Settings → Plugins → ⚙️ → Install Plugin from Disk...** and select the `.zip` file.
+3. Restart the IDE if prompted, then pick **Claude Light**, **Claude Mirage**, or **Claude Dark** under **Settings → Appearance & Behavior → Appearance → Theme**.
 
 ### Visual Studio (IDE)
 1. Close Visual Studio.
@@ -49,6 +57,13 @@ npm run build
 npx @vscode/vsce package --allow-missing-repository
 ```
 Edit `src/palette.mjs` to tweak any color token and re-run `npm run build` to regenerate all 6 themes.
+
+### JetBrains IDEs (Node.js + JDK `jar`)
+```powershell
+npm run build:jetbrains
+npm run validate:jetbrains
+```
+Outputs `jetbrains/output/claude-theme-jetbrains-0.1.0.zip`.
 
 ### Visual Studio (MSBuild + Microsoft.VSSDK.BuildTools)
 ```powershell
