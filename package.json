@@ -37,7 +37,10 @@
   "scripts": {
     "build": "node ./src/build.mjs",
     "build:jetbrains": "node ./jetbrains/src/build.mjs",
-    "validate:jetbrains": "node ./jetbrains/src/validate.mjs"
+    "validate:jetbrains": "node ./jetbrains/src/validate.mjs",
+    "build:opencode": "node ./opencode/src/build.mjs",
+    "validate:opencode": "node ./opencode/src/validate.mjs",
+    "install:opencode": "node ./opencode/src/build.mjs --install"
   },
   "contributes": {
     "themes": [

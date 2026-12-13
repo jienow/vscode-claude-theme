@@ -1,4 +1,4 @@
-# Claude Theme for VS Code, JetBrains & Visual Studio
+# Claude Theme for VS Code, JetBrains, Visual Studio & OpenCode
 
 Warm editorial UI inspired by **Claude** (parchment light, charcoal mirage, deep dark, and terracotta accents) paired with **Ayu** syntax highlighting for crisp, low-glare coding.
 
@@ -30,6 +30,16 @@ Supports IntelliJ IDEA, PyCharm, WebStorm, CLion, GoLand, Rider, PhpStorm, DataG
 ### Visual Studio 2022 / 2026 (`vs-themes/` & `vs-vsix/`)
 Includes **Claude Light** and **Claude Dark** with unified editor/tool-window backgrounds (`#FAF9F5` / `#1F1E1C`) and boosted comment/text contrast for ClearType rendering.
 
+### OpenCode CLI / TUI (`opencode/themes/`)
+Native OpenCode V2 themes (`base` + `light`/`dark` hue scales, `@dialog` surfaces, diff/find/syntax/markdown tokens) generated from `src/palette.mjs`:
+
+| Theme (`cli.json` name) | Modes | Palette | Best For |
+| :--- | :--- | :--- | :--- |
+| **`claude`** (`claude.json`) | `light` + `dark` | Claude Light (`#FAF9F5`) / Claude Mirage (`#262624`) | Adaptive `mode: "system"` following terminal appearance |
+| **`claude-light`** (`claude-light.json`) | `light` | Claude Light (`#FAF9F5`) | Always warm parchment light |
+| **`claude-mirage`** (`claude-mirage.json`) | `dark` | Claude Mirage (`#262624`) | Always warm charcoal mirage |
+| **`claude-dark`** (`claude-dark.json`) | `dark` | Claude Dark (`#1B1A18`) | Always deep charcoal dark |
+
 ## Installation
 
 ### VS Code
@@ -48,6 +58,22 @@ Press `Ctrl+K Ctrl+T` and pick any **Claude** variant.
 1. Close Visual Studio.
 2. Double-click `claudetheme.VS-0.1.2.vsix` to install.
 3. Reopen Visual Studio and select **Claude Dark** or **Claude Light** under **Tools → Theme**.
+
+### OpenCode CLI / TUI
+1. Generate and install the themes into `~/.config/opencode/themes/`:
+   ```powershell
+   npm run install:opencode
+   ```
+   (Or copy `opencode/themes/*.json` manually to `~/.config/opencode/themes/` for global use, or `.opencode/themes/` inside a project.)
+2. Select the theme inside OpenCode via `Ctrl+P` → **Open settings** → **Theme**, or configure `~/.config/opencode/cli.json`:
+   ```json
+   {
+     "theme": {
+       "name": "claude",
+       "mode": "system"
+     }
+   }
+   ```
 
 ## Build from Source
 
@@ -69,6 +95,13 @@ Outputs `jetbrains/output/claude-theme-jetbrains-0.1.0.zip`.
 ```powershell
 & "C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe" vs-vsix\ClaudeTheme.VS.csproj /restore /t:Rebuild /p:Configuration=Release
 ```
+
+### OpenCode CLI / TUI (Node.js, zero runtime dependencies)
+```powershell
+npm run build:opencode
+npm run validate:opencode
+```
+Outputs `opencode/themes/claude*.json`. Run `npm run install:opencode` to sync them directly to `~/.config/opencode/themes/`.
 
 ## Credits & Disclaimer
 - Workbench & syntax template adapted from [ayu-theme/vscode-ayu](https://github.com/ayu-theme/vscode-ayu) (MIT License, Copyright (c) 2016 Ike Kurghinyan).
