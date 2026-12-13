@@ -30,8 +30,9 @@ Supports IntelliJ IDEA, PyCharm, WebStorm, CLion, GoLand, Rider, PhpStorm, DataG
 ### Visual Studio 2022 / 2026 (`vs-themes/` & `vs-vsix/`)
 Includes **Claude Light** and **Claude Dark** with unified editor/tool-window backgrounds (`#FAF9F5` / `#1F1E1C`) and boosted comment/text contrast for ClearType rendering.
 
-### OpenCode CLI / TUI (`opencode/themes/`)
-Native OpenCode V2 themes (`base` + `light`/`dark` hue scales, `@dialog` surfaces, diff/find/syntax/markdown tokens) generated from `src/palette.mjs`:
+### OpenCode CLI / TUI & Desktop (`opencode/`)
+Generated from the same `src/palette.mjs` color source:
+- **CLI / TUI (`opencode/themes/`)** — Native OpenCode V2 themes (`base` + `light`/`dark` hue scales, `@dialog` surfaces, diff/find/syntax/markdown tokens):
 
 | Theme (`cli.json` name) | Modes | Palette | Best For |
 | :--- | :--- | :--- | :--- |
@@ -39,6 +40,8 @@ Native OpenCode V2 themes (`base` + `light`/`dark` hue scales, `@dialog` surface
 | **`claude-light`** (`claude-light.json`) | `light` | Claude Light (`#FAF9F5`) | Always warm parchment light |
 | **`claude-mirage`** (`claude-mirage.json`) | `dark` | Claude Mirage (`#262624`) | Always warm charcoal mirage |
 | **`claude-dark`** (`claude-dark.json`) | `dark` | Claude Dark (`#1B1A18`) | Always deep charcoal dark |
+
+- **Desktop GUI (`opencode/desktop-plugin/`)** — OpenCode GUI plugin (`./gui-experimental`) registering **Claude** (Light + Mirage) and **Claude Dark** (Light + Dark) in **Settings → Appearance → Theme** (`desktop-theme.json` format).
 
 ## Installation
 
@@ -59,13 +62,13 @@ Press `Ctrl+K Ctrl+T` and pick any **Claude** variant.
 2. Double-click `claudetheme.VS-0.1.2.vsix` to install.
 3. Reopen Visual Studio and select **Claude Dark** or **Claude Light** under **Tools → Theme**.
 
-### OpenCode CLI / TUI
-1. Generate and install the themes into `~/.config/opencode/themes/`:
+### OpenCode CLI / TUI & Desktop
+1. Generate and install both the TUI themes (`~/.config/opencode/themes/`) and the Desktop GUI plugin symlink (`~/.config/opencode/plugins/claude-theme` → `opencode/desktop-plugin`):
    ```powershell
    npm run install:opencode
    ```
-   (Or copy `opencode/themes/*.json` manually to `~/.config/opencode/themes/` for global use, or `.opencode/themes/` inside a project.)
-2. Select the theme inside OpenCode via `Ctrl+P` → **Open settings** → **Theme**, or configure `~/.config/opencode/cli.json`:
+   (Or copy `opencode/themes/*.json` manually for TUI, and symlink or reference `opencode/desktop-plugin` in `opencode.json` for Desktop.)
+2. **CLI / TUI**: Press `Ctrl+P` → **Open settings** → **Theme**, or configure `~/.config/opencode/cli.json`:
    ```json
    {
      "theme": {
@@ -74,6 +77,7 @@ Press `Ctrl+K Ctrl+T` and pick any **Claude** variant.
      }
    }
    ```
+3. **Desktop GUI**: Open **Settings → Appearance → Theme** and pick **Claude** or **Claude Dark** (plugin toggle appears under **Settings → Extensions → Plugins**).
 
 ## Build from Source
 
@@ -96,12 +100,12 @@ Outputs `jetbrains/output/claude-theme-jetbrains-0.1.0.zip`.
 & "C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe" vs-vsix\ClaudeTheme.VS.csproj /restore /t:Rebuild /p:Configuration=Release
 ```
 
-### OpenCode CLI / TUI (Node.js, zero runtime dependencies)
+### OpenCode CLI / TUI & Desktop (Node.js, zero runtime dependencies)
 ```powershell
 npm run build:opencode
 npm run validate:opencode
 ```
-Outputs `opencode/themes/claude*.json`. Run `npm run install:opencode` to sync them directly to `~/.config/opencode/themes/`.
+Outputs TUI themes to `opencode/themes/claude*.json` and the Desktop GUI plugin to `opencode/desktop-plugin/`. Run `npm run install:opencode` to sync TUI themes to `~/.config/opencode/themes/` and link the Desktop plugin into `~/.config/opencode/plugins/claude-theme`.
 
 ## Credits & Disclaimer
 - Workbench & syntax template adapted from [ayu-theme/vscode-ayu](https://github.com/ayu-theme/vscode-ayu) (MIT License, Copyright (c) 2016 Ike Kurghinyan).

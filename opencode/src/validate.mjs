@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ocRoot = path.resolve(__dirname, '..');
 const themesDir = path.join(ocRoot, 'themes');
+const desktopPluginDir = path.join(ocRoot, 'desktop-plugin');
+const desktopThemesDir = path.join(desktopPluginDir, 'themes');
 
 const STEPS = ['100', '200', '300', '400', '500', '600', '700', '800', '900'];
 const STATES = ['$hovered', '$focused', '$pressed', '$selected', '$disabled'];
@@ -545,6 +547,124 @@ for (const file of files) {
   }
 }
 
+// Validate OpenCode Desktop GUI plugin & desktop-theme.json files
+const DESKTOP_REQUIRED_PALETTE = ['neutral', 'ink', 'primary', 'success', 'warning', 'error', 'info'];
+const DESKTOP_ALLOWED_PALETTE = new Set([
+  ...DESKTOP_REQUIRED_PALETTE,
+  'accent',
+  'interactive',
+  'diffAdd',
+  'diffDelete',
+]);
+const DESKTOP_OVERRIDE_RE = /^(?:#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|var\(--[a-z0-9-]+\))$/;
+
+function validateDesktopTheme(label, theme) {
+  if (!isObject(theme)) {
+    fail(`${label}: desktop theme must be an object`);
+    return;
+  }
+  if (typeof theme.name !== 'string' || !theme.name) fail(`${label}: missing string "name"`);
+  if (typeof theme.id !== 'string' || !/^[a-z0-9-]+$/.test(theme.id)) {
+    fail(`${label}: "id" must match ^[a-z0-9-]+$ (got ${JSON.stringify(theme.id)})`);
+  }
+  for (const mode of ['light', 'dark']) {
+    const v = theme[mode];
+    if (!isObject(v) || !isObject(v.palette)) {
+      fail(`${label}: missing required "${mode}.palette"`);
+      continue;
+    }
+    for (const k of DESKTOP_REQUIRED_PALETTE) {
+      if (v.palette[k] === undefined) fail(`${label}: missing ${mode}.palette.${k}`);
+    }
+    for (const [k, val] of Object.entries(v.palette)) {
+      if (!DESKTOP_ALLOWED_PALETTE.has(k)) fail(`${label}: unknown key ${mode}.palette.${k}`);
+      if (typeof val !== 'string' || !HEX_RE.test(val)) {
+        fail(`${label}: invalid hex at ${mode}.palette.${k}: ${JSON.stringify(val)}`);
+      }
+    }
+    if (v.overrides !== undefined) {
+      if (!isObject(v.overrides)) fail(`${label}: ${mode}.overrides must be an object`);
+      else {
+        for (const [k, val] of Object.entries(v.overrides)) {
+          if (typeof val !== 'string' || !DESKTOP_OVERRIDE_RE.test(val)) {
+            fail(`${label}: invalid override value at ${mode}.overrides.${k}: ${JSON.stringify(val)}`);
+          }
+        }
+      }
+    }
+    if (HEX_RE.test(v.palette.ink) && HEX_RE.test(v.palette.neutral)) {
+      const ratio = contrastRatio(v.palette.ink, v.palette.neutral);
+      console.log(`[Desktop Contrast] ${theme.id} (${mode}): ink/neutral=${ratio.toFixed(2)}:1`);
+      if (ratio < 7) warn(`${label} (${mode}): ink/neutral contrast ${ratio.toFixed(2)}:1 < 7:1`);
+    }
+  }
+}
+
+let desktopThemeCount = 0;
+const desktopPkgPath = path.join(desktopPluginDir, 'package.json');
+if (!fs.existsSync(desktopPkgPath)) {
+  fail('Missing opencode/desktop-plugin/package.json');
+} else {
+  const pkg = JSON.parse(fs.readFileSync(desktopPkgPath, 'utf8'));
+  if (typeof pkg.name !== 'string' || !pkg.name) fail('desktop-plugin/package.json: missing "name"');
+  const guiExport = pkg.exports?.['./gui-experimental'];
+  if (typeof guiExport !== 'string' || !/\.c?js$/.test(guiExport)) {
+    fail(`desktop-plugin/package.json: exports["./gui-experimental"] must point to a .cjs/.js file (got ${JSON.stringify(guiExport)})`);
+  } else {
+    const bundlePath = path.resolve(desktopPluginDir, guiExport);
+    if (!fs.existsSync(bundlePath)) {
+      fail(`desktop-plugin: missing bundle ${guiExport}`);
+    } else {
+      // Simulate OpenCode Desktop evaluatePluginBundle() with strict host-only require whitelist
+      const code = fs.readFileSync(bundlePath, 'utf8');
+      const ThemeToken = Symbol('Theme');
+      const registered = [];
+      const mockMod = { exports: {} };
+      try {
+        new Function('require', 'module', 'exports', code)(
+          (id) => {
+            if (id === '@opencode/plugin/gui') {
+              return {
+                Plugin: { define: (def) => def },
+                Theme: ThemeToken,
+              };
+            }
+            throw new Error(`Disallowed require in GUI bundle: ${id}`);
+          },
+          mockMod,
+          mockMod.exports
+        );
+        const plugin = 'default' in mockMod.exports ? mockMod.exports.default : mockMod.exports;
+        if (!plugin || typeof plugin.setup !== 'function') {
+          fail('desktop-plugin: bundle must default-export Plugin.define({ setup })');
+        } else {
+          plugin.setup({
+            add(token, item) {
+              if (token === ThemeToken) registered.push(item);
+            },
+          });
+          if (registered.length === 0) {
+            fail('desktop-plugin: setup(ctx) registered 0 themes');
+          }
+          for (const theme of registered) {
+            validateDesktopTheme(`gui-bundle:${theme?.id ?? '?'}`, theme);
+          }
+          desktopThemeCount = registered.length;
+        }
+      } catch (e) {
+        fail(`desktop-plugin: bundle evaluation failed (${e.message})`);
+      }
+    }
+  }
+}
+
+if (fs.existsSync(desktopThemesDir)) {
+  for (const df of fs.readdirSync(desktopThemesDir).filter((f) => f.endsWith('.json')).sort()) {
+    const data = JSON.parse(fs.readFileSync(path.join(desktopThemesDir, df), 'utf8'));
+    validateDesktopTheme(`desktop-plugin/themes/${df}`, data);
+  }
+}
+
 if (warnings.length > 0) {
   console.log('\nWarnings:');
   for (const w of warnings) console.log(`  - ${w}`);
@@ -556,4 +676,6 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`\nValidation PASSED (${files.length} themes, 0 errors, ${warnings.length} warnings).`);
+console.log(
+  `\nValidation PASSED (${files.length} TUI themes, ${desktopThemeCount} Desktop themes, 0 errors, ${warnings.length} warnings).`
+);
