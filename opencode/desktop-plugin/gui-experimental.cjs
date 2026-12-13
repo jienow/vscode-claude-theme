@@ -56,59 +56,6 @@ const THEMES = [
         "syntax-constant": "#dfbfff"
       }
     }
-  },
-  {
-    "$schema": "https://opencode.ai/desktop-theme.json",
-    "name": "Claude Dark",
-    "id": "claude-dark",
-    "light": {
-      "palette": {
-        "neutral": "#faf9f5",
-        "ink": "#242320",
-        "primary": "#c6613f",
-        "accent": "#d97757",
-        "interactive": "#c6613f",
-        "success": "#569936",
-        "warning": "#c18600",
-        "error": "#c43e35",
-        "info": "#478acc",
-        "diffAdd": "#6cbf43",
-        "diffDelete": "#c43e35"
-      },
-      "overrides": {
-        "syntax-comment": "#918f8d",
-        "syntax-keyword": "#fa8532",
-        "syntax-string": "#86b300",
-        "syntax-primitive": "#eba400",
-        "syntax-property": "#55b4d4",
-        "syntax-type": "#22a4e6",
-        "syntax-constant": "#a37acc"
-      }
-    },
-    "dark": {
-      "palette": {
-        "neutral": "#1b1a18",
-        "ink": "#ece9e2",
-        "primary": "#d97757",
-        "accent": "#d97757",
-        "interactive": "#d97757",
-        "success": "#70bf56",
-        "warning": "#ffb454",
-        "error": "#e06c65",
-        "info": "#73b8ff",
-        "diffAdd": "#70bf56",
-        "diffDelete": "#f26d78"
-      },
-      "overrides": {
-        "syntax-comment": "#5a6673",
-        "syntax-keyword": "#ff8f40",
-        "syntax-string": "#aad94c",
-        "syntax-primitive": "#ffb454",
-        "syntax-property": "#39bae6",
-        "syntax-type": "#59c2ff",
-        "syntax-constant": "#d2a6ff"
-      }
-    }
   }
 ];
 

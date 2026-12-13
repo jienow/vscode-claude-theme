@@ -41,7 +41,7 @@ Generated from the same `src/palette.mjs` color source:
 | **`claude-mirage`** (`claude-mirage.json`) | `dark` | Claude Mirage (`#262624`) | Always warm charcoal mirage |
 | **`claude-dark`** (`claude-dark.json`) | `dark` | Claude Dark (`#1B1A18`) | Always deep charcoal dark |
 
-- **Desktop GUI (`opencode/desktop-plugin/`)** — OpenCode GUI plugin (`./gui-experimental`) registering **Claude** (Light + Mirage) and **Claude Dark** (Light + Dark) in **Settings → Appearance → Theme** (`desktop-theme.json` format).
+- **Desktop GUI (`opencode/desktop-plugin/`)** — OpenCode GUI plugin (`./gui-experimental`) registering **Claude** (Light `#FAF9F5` + Mirage `#262624`, following Desktop's Light/Dark/System color scheme) in **Settings → Appearance → Theme** (`desktop-theme.json` format).
 
 ## Installation
 
@@ -77,7 +77,7 @@ Press `Ctrl+K Ctrl+T` and pick any **Claude** variant.
      }
    }
    ```
-3. **Desktop GUI**: Open **Settings → Appearance → Theme** and pick **Claude** or **Claude Dark** (plugin toggle appears under **Settings → Extensions → Plugins**).
+3. **Desktop GUI**: Open **Settings → Appearance → Theme** and pick **Claude** (switch Light / Dark / System via **Color scheme**; plugin toggle appears under **Settings → Extensions → Plugins**).
 
 ## Build from Source
 

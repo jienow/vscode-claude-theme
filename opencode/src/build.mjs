@@ -459,10 +459,10 @@ function buildDesktopVariant(variant) {
 
 const DESKTOP_TARGETS = [
   { id: 'claude', name: 'Claude', lightVariant: 'light', darkVariant: 'mirage' },
-  { id: 'claude-dark', name: 'Claude Dark', lightVariant: 'light', darkVariant: 'dark' },
 ];
 
 function buildDesktopThemes() {
+  fs.rmSync(desktopThemesDir, { recursive: true, force: true });
   fs.mkdirSync(desktopThemesDir, { recursive: true });
   const themes = [];
 
